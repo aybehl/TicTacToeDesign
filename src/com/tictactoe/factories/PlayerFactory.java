@@ -1,23 +1,20 @@
 package com.tictactoe.factories;
 
-import javax.naming.InvalidNameException;
-
-import com.tictactoe.enums.*;
-
-import com.tictactoe.models.ComputerPlayer;
-import com.tictactoe.models.HumanPlayer;
-import com.tictactoe.models.Player;
+import com.tictactoe.configs.PlayerConfig;
+import com.tictactoe.models.Players.ComputerPlayer;
+import com.tictactoe.models.Players.HumanPlayer;
+import com.tictactoe.models.Players.Player;
 
 public class PlayerFactory {
 
-    public static Player createPlayer(PlayerType playerType, Symbols symbol) throws InvalidNameException{
-        switch(playerType){
+    public static Player createPlayer(PlayerConfig playerConfig) {
+        switch(playerConfig.getPlayerType()){
             case HUMAN: 
-                return new HumanPlayer(symbol); 
+                return new HumanPlayer(playerConfig.getSymbol(), playerConfig.getName()); 
             case COMPUTER: 
-                return new ComputerPlayer(symbol);
+                return new ComputerPlayer(playerConfig.getSymbol(), MakeMoveFactory.createMakeMoveStrategy(playerConfig.getMoveType()));
             default: 
-                throw new InvalidNameException();
+                throw new IllegalArgumentException("Invalid Player Type");
         }
     }
 }
