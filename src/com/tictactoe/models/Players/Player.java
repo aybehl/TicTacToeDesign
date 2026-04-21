@@ -9,8 +9,8 @@ abstract public class Player {
     protected String name;
 
     public Player(Symbols symbol, String name){
-        symbol = symbol;
-        name = name;
+        this.symbol = symbol;
+        this.name = name;
     }
 
     public Symbols getSymbol(){
